@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Safe Travels Kumkum! ✈️</title>
+    <meta name="theme-color" content="#fdfbfb">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ebedee 100%);
+            overflow: hidden; /* Prevent scrolling */
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+            padding: 0;
+            user-select: none; /* Prevent text selection for app-like feel */
+        }
+        .screen {
+            display: none;
+            height: 100%;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .active {
+            display: flex;
+        }
+        .title-font {
+            font-family: 'Pacifico', cursive;
+        }
+        .btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            margin-top: 24px;
+            width: 100%;
+            max-width: 280px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+        }
+        .btn-green { background: #4ade80; box-shadow: 0 4px 15px rgba(74, 222, 128, 0.3); }
+        .btn-blue { background: #60a5fa; box-shadow: 0 4px 15px rgba(96, 165, 250, 0.3); }
+        .btn-purple { background: #a78bfa; box-shadow: 0 4px 15px rgba(167, 139, 250, 0.3); }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Card styling improvements */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Screen 1: Flight Details -->
+    <div id="screen1" class="screen active">
+        <div class="text-7xl mb-6 floating">✈️</div>
+        <h1 class="text-4xl text-pink-500 mb-2 title-font">Flight Alert</h1>
+        <p class="text-xl text-gray-500 mb-8 font-light">Kumkum is on the move!</p>
+        
+        <div class="w-full max-w-xs glass-card p-6 rounded-3xl shadow-xl transform transition-transform hover:scale-[1.02] duration-300">
+            <div class="flex justify-between items-center mb-6">
+                <div class="text-center">
+                    <span class="block text-4xl font-bold text-gray-700 tracking-tight">BLR</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest font-medium">Bangalore</span>
+                </div>
+                <div class="text-pink-300 text-2xl animate-pulse">✈</div>
+                <div class="text-center">
+                    <span class="block text-4xl font-bold text-gray-700 tracking-tight">DEL</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest font-medium">Delhi</span>
+                </div>
+            </div>
+            <div class="border-t border-dashed border-gray-200 pt-4 text-center">
+                <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Passenger Status</p>
+                <div class="inline-block bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-sm font-semibold">
+                    Super Cute
+                </div>
+            </div>
+        </div>
+
+        <button class="btn hover:bg-pink-500" onclick="nextScreen(2)">Start Journey</button>
+    </div>
+
+    <!-- Screen 2: Warning -->
+    <div id="screen2" class="screen">
+        <div class="text-7xl mb-6 floating" style="animation-delay: 0.5s">✨</div>
+        <h1 class="text-3xl font-bold text-gray-800 mb-4">Safety Warning</h1>
+        
+        <div class="glass-card p-8 rounded-3xl shadow-xl max-w-sm mx-4">
+            <p class="text-lg leading-relaxed text-gray-600">
+                Delhi is <span class="italic">not</span> prepared for this level of prettiness.
+            </p>
+            <div class="my-4 h-px bg-gray-100"></div>
+            <p class="text-lg leading-relaxed text-gray-600">
+                Authorities have confirmed that you look 
+                <span class="text-pink-500 font-bold bg-pink-50 px-2 py-1 rounded">too good</span> for this wedding. 
+            </p>
+        </div>
+
+        <button class="btn btn-purple" onclick="nextScreen(3)">I accept this fact</button>
+    </div>
+
+    <!-- Screen 3: Agreement -->
+    <div id="screen3" class="screen">
+        <div class="text-6xl mb-4 floating" style="animation-delay: 1s">📸</div>
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">Wedding Protocol</h1>
+        <p class="text-gray-400 mb-6 text-sm">Please sign below to proceed.</p>
+        
+        <div class="bg-yellow-50 border-2 border-yellow-100 p-6 rounded-2xl max-w-xs text-left relative shadow-lg transform rotate-[-1deg] hover:rotate-0 transition-transform duration-300">
+            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-yellow-400 px-3 py-1 rounded-full text-[10px] font-bold text-yellow-900 tracking-wider shadow-sm">OFFICIAL AGREEMENT</div>
+            <p class="mb-4 text-gray-800 font-medium text-lg">I, Kumkum, hereby promise to:</p>
+            <ul class="space-y-3 text-gray-600">
+                <li class="flex items-start">
+                    <span class="mr-2 text-yellow-500">✓</span> Have an amazing time.
+                </li>
+                <li class="flex items-start">
+                    <span class="mr-2 text-yellow-500">✓</span> Eat lots of wedding food.
+                </li>
+                <li class="flex items-start bg-white p-2 rounded-lg border border-yellow-100 shadow-sm">
+                    <span class="mr-2 text-pink-500">♥</span> 
+                    <span class="font-medium text-pink-600">Post stories of my outfits OR send them directly.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="flex flex-col gap-3 mt-8 w-full max-w-xs">
+            <button class="btn btn-green !mt-0 !text-base" onclick="handleAgreement('stories')">I'll post stories! 📱</button>
+            <button class="btn btn-blue !mt-0 !text-base" onclick="handleAgreement('send')">I'll send them to you! 💌</button>
+        </div>
+    </div>
+
+    <!-- Screen 4: Final Wish -->
+    <div id="screen4" class="screen">
+        <div class="text-7xl mb-6 floating">🎉</div>
+        <h1 class="text-5xl title-font text-pink-500 mb-6">Happy Journey!</h1>
+        <div class="bg-white/60 p-6 rounded-2xl backdrop-blur-sm max-w-xs">
+            <p class="text-xl text-gray-600 leading-relaxed">
+                Have the <b class="text-gray-800">best</b> time in Delhi!
+            </p>
+            <p class="text-lg text-gray-500 mt-2">
+                Can't wait to see the wedding fits.
+            </p>
+        </div>
+        <div class="mt-12 text-sm text-gray-400 bg-white/50 px-4 py-2 rounded-full">
+            Safe travels & take care ❤️
+        </div>
+    </div>
+
+    <script>
+        function nextScreen(num) {
+            // Add exit animation to current active screen
+            const current = document.querySelector('.screen.active');
+            if(current) {
+                current.style.opacity = '0';
+                current.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    current.classList.remove('active');
+                    current.style.opacity = '';
+                    current.style.transform = '';
+                    
+                    // Show next screen
+                    const next = document.getElementById('screen' + num);
+                    if(next) {
+                        next.classList.add('active');
+                        if(num === 4) {
+                            celebrate();
+                        }
+                    }
+                }, 200); // Wait for transition
+            } else {
+                // Fallback if no active class found (init)
+                document.getElementById('screen' + num).classList.add('active');
+            }
+        }
+
+        function handleAgreement(type) {
+            // Optional: Store choice in localStorage if you want to be fancy
+            // localStorage.setItem('kumkum_choice', type);
+            nextScreen(4);
+        }
+
+        function celebrate() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                
+                // Blast confetti from both sides
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: 0.1, y: 0.6 },
+                    colors: ['#ff6b6b', '#f472b6', '#a78bfa'] 
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: 0.9, y: 0.6 },
+                    colors: ['#ff6b6b', '#f472b6', '#a78bfa']
+                }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
+
